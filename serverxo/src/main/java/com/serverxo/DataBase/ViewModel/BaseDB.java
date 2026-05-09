@@ -11,8 +11,8 @@ import com.serverxo.DataBase.Model.BaseEntity;
 
 public abstract class BaseDB {
     private static String url = "jdbc:mysql://localhost:3306/tic_tac_toe_db";
-    private static String user="root";
-    private static String password="admin";
+    private static String user="USE YOUR MYSQL SERVER DB USERNAME";
+    private static String password="USE YOUR MYSQL SERVER DB PASSWORD";
 
     protected  PreparedStatement preparedStatement;
     protected Connection connection;
