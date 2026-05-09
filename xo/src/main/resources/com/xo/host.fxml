@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import java.net.URL?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.effect.DropShadow?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Font?>
+<?import javafx.scene.text.Text?>
+
+<StackPane fx:id="rootPane" prefHeight="500.0" prefWidth="700.0" styleClass="main-background" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.xo.HostController">
+    
+    <stylesheets>
+        <URL value="@styles/host.css" />
+    </stylesheets>
+
+    <VBox alignment="CENTER" maxHeight="-Infinity" maxWidth="-Infinity" spacing="25.0" styleClass="login-card">
+        
+        <effect>
+            <DropShadow color="#00000040" radius="20" offsetY="10" />
+        </effect>
+
+        <padding>
+            <Insets bottom="40.0" left="40.0" right="40.0" top="40.0" />
+        </padding>
+
+        <VBox alignment="CENTER" spacing="5.0">
+            <Label styleClass="title-text" text="XO GAME" />
+            <Label styleClass="subtitle-text" text="Begin your Tic-Tac-Toe Session" />
+        </VBox>
+
+        <VBox spacing="15.0" alignment="CENTER_LEFT">
+            <VBox spacing="5.0">
+                <Label text="USERNAME" styleClass="input-label"/>
+                <TextField fx:id="usernameField" promptText="e.g. MasterGamer" styleClass="custom-textfield" />
+            </VBox>
+
+            <VBox spacing="5.0">
+                <Label text="DIFFICULTY" styleClass="input-label"/>
+                <ComboBox fx:id="LevelSelection" maxWidth="Infinity" promptText="Select Challenge" styleClass="custom-combobox" />
+            </VBox>
+        </VBox>
+
+        <Text fx:id="ErrorText" styleClass="error-message" text="" wrappingWidth="250" textAlignment="CENTER"/>
+
+        <Button fx:id="JoinButton" mnemonicParsing="false" onAction="#EnterGameQueue" 
+                text="ENTER GAME QUEUE" styleClass="action-button" maxWidth="Infinity"/>
+
+    </VBox>
+</StackPane>

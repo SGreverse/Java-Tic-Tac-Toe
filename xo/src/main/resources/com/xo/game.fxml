@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import java.net.URL?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.effect.DropShadow?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Text?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.layout.AnchorPane?>
+<AnchorPane xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.xo.GameController">
+        <stylesheets>
+            <URL value="@styles/game.css" />
+        </stylesheets>
+    <StackPane fx:id="rootPane" prefHeight="600.0" prefWidth="800.0" styleClass="main-background" AnchorPane.topAnchor="0.0" AnchorPane.bottomAnchor="0.0" 
+               AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" >
+
+
+
+        <VBox fx:id="vboxx" alignment="CENTER" maxHeight="-Infinity" maxWidth="-Infinity" spacing="20.0" styleClass="game-card">
+            
+            <padding>
+                <Insets bottom="30.0" left="40.0" right="40.0" top="30.0" />
+            </padding>
+            
+            <effect>
+                <DropShadow color="#00000050" radius="30" offsetY="10" />
+            </effect>
+
+            <VBox alignment="CENTER" spacing="5">
+                <Label text="CURRENT PLAYER" styleClass="label-small"/>
+                <Text fx:id="Username" strokeType="OUTSIDE" strokeWidth="0.0" styleClass="player-name" text="Player 1" />
+            </VBox>
+
+            <StackPane styleClass="status-container">
+                <Text fx:id="InfoText" strokeType="OUTSIDE" strokeWidth="0.0" styleClass="status-text" text="Waiting for opponent..." textAlignment="CENTER"/>
+            </StackPane>
+
+            <StackPane styleClass="board-container">
+                <GridPane fx:id="XOGrid" alignment="CENTER" hgap="10" vgap="10" styleClass="game-grid">
+                    </GridPane>
+            </StackPane>
+
+        </VBox>
+        </StackPane>
+        
+        <Button fx:id="backButton"
+            text="RETURN TO MENU"
+            onAction="#onBackToMenu"
+            styleClass="game-button"
+            AnchorPane.topAnchor="20.0" 
+            AnchorPane.leftAnchor="20.0" /> 
+</AnchorPane>

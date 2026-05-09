@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Game History-XO</title>
+    <style>
+        /* --- 1. THE FOUNDATION (Dark Sci-Fi Theme) --- */
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: radial-gradient(circle at center, #1b2735 0%, #090a0f 100%);
+            color: #fff;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        h1 {
+            margin-top: 40px;
+            font-size: 3em;
+            text-transform: uppercase;
+            letter-spacing: 4px;
+            background: linear-gradient(to right, #00c6ff, #0072ff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: 0 0 20px rgba(0, 198, 255, 0.5);
+        }
+
+        /* --- 2. THE GRID LAYOUT --- */
+        .history-container {
+            width: 90%;
+            max-width: 1000px;
+            margin-top: 30px;
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 25px;
+            padding-bottom: 50px;
+        }
+
+        /* --- 3. THE BATTLE CARD (The unique part) --- */
+        .battle-card {
+            background: rgba(255, 255, 255, 0.05); /* See-through glass */
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 15px;
+            padding: 20px;
+            position: relative;
+            overflow: hidden;
+            transition: transform 0.3s, box-shadow 0.3s;
+            cursor: default;
+            
+            /* Animation Setup */
+            opacity: 0;
+            transform: translateY(20px);
+            animation: slideIn 0.6s ease-out forwards;
+        }
+
+        /* Hover Effect: Card lifts up and glows */
+        .battle-card:hover {
+            transform: translateY(-5px) scale(1.02);
+            background: rgba(255, 255, 255, 0.08);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+            border-color: rgba(255, 255, 255, 0.3);
+        }
+
+        /* --- 4. CARD CONTENT STYLING --- */
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+            padding-bottom: 10px;
+        }
+
+        .level-badge {
+            background: #333;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 0.8em;
+            font-weight: bold;
+            color: #ffd700; /* Gold text */
+            border: 1px solid #ffd700;
+        }
+
+        .date-text {
+            font-size: 0.8em;
+            color: #888;
+        }
+
+        .players-container {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            font-size: 1.2em;
+            font-weight: bold;
+        }
+
+        .vs-icon {
+            font-size: 0.8em;
+            color: #555;
+            font-style: italic;
+        }
+
+        .winner-text { color: #4cd137; text-shadow: 0 0 10px rgba(76, 209, 55, 0.4); }
+        .loser-text { color: #e84118; }
+        .tie-text { color: #00a8ff; }
+
+        /* --- 5. DYNAMIC STATUS BARS (The colorful strip on the left) --- */
+        .battle-card::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            bottom: 0;
+            width: 5px;
+        }
+
+        /* Variants based on result */
+        .card-win::before { background: #4cd137; box-shadow: 2px 0 10px #4cd137; }
+        .card-loss::before { background: #e84118; box-shadow: 2px 0 10px #e84118; }
+        .card-tie::before { background: #00a8ff; box-shadow: 2px 0 10px #00a8ff; }
+
+        /* --- 6. ANIMATION KEYFRAMES --- */
+        @keyframes slideIn {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <h1>Game History</h1>
+    
+    <div class="history-container" id="history-grid">
+        </div>
+
+<script>
+    fetch('/api/my-history')
+        .then(response => {
+            if (!response.ok) throw new Error('Network response was not ok');
+            return response.json();
+        })
+        .then(gameRecords => {
+            // 1. DEBUGGING: Look at this in your browser console (F12)
+            console.log("Received Game Records:", gameRecords);
+
+            const grid = document.getElementById('history-grid');
+            grid.innerHTML = "";
+
+            if (gameRecords.length === 0) {
+                grid.innerHTML = "<p style='text-align:center; width:100%; color:#888;'>No battles recorded yet.</p>";
+                return;
+            }
+
+            gameRecords.forEach((record, index) => {
+            // 1. Safe Data Extraction (Handles both capitalized and lowercase)
+            const winnerObj = record.winner || record.Winner;
+            const loserObj  = record.loser  || record.Loser;
+            // explicit check for true to be safe
+            const isTie     = (record.isTie === true) || (record.IsTie === true); 
+            const level     = record.level  || record.Level;
+
+            // Safely get names 
+            const p1Name = winnerObj ? (winnerObj.username || winnerObj.Username || winnerObj) : "Unknown";
+            const p2Name = loserObj  ? (loserObj.username  || loserObj.Username  || loserObj)  : "Unknown";
+
+            // 2. Create the Card
+            const card = document.createElement('div');
+            card.classList.add('battle-card');
+
+            // 3. Dynamic Labels & Colors
+            let resultClass = "";
+            let statusText  = "";
+            let leftLabel   = "";
+            let rightLabel  = "";
+            let leftClass   = "";
+            let rightClass  = "";
+
+            if (isTie) {
+                resultClass = "card-tie";
+                statusText  = "DRAW";
+                
+                leftLabel   = "PLAYER"; 
+                rightLabel  = "PLAYER";
+                
+                leftClass   = "tie-text";
+                rightClass  = "tie-text";
+            } else {
+                const urlParams = new URLSearchParams(window.location.search);
+
+                const currentUserId = urlParams.get("userId");
+                    
+                const winnerId = record.Winner?.id || record.Winner;
+                console.log(`Current User ID: ${currentUserId}, Winner ID: ${winnerId}`);
+
+                if (winnerId == currentUserId) {
+                    resultClass = "card-win";
+                    statusText = "VICTORY";
+                } 
+                else {
+                    // If it's not a tie and we didn't win, we lost
+                    resultClass = "card-loss"; // You'll need to define this style for red/defeat
+                    statusText = "DEFEAT";
+                }
+                            
+                leftLabel   = "WINNER";
+                rightLabel  = "LOSER";
+                
+                leftClass   = "winner-text"; // Green
+                rightClass  = "loser-text";  // Red
+            }
+
+            card.classList.add(resultClass);
+            card.style.animationDelay = `${index * 0.1}s`;
+
+            card.innerHTML = `
+                <div class="card-header">
+                    <span class="level-badge">LVL ${level}</span>
+                    <span class="date-text">${statusText}</span>
+                </div>
+                <div class="players-container">
+                    <div style="text-align: left;">
+                        <div style="font-size:0.6em; color:#aaa;">${leftLabel}</div>
+                        <div class="${leftClass}">${p1Name}</div>
+                    </div>
+                    
+                    <div class="vs-icon">VS</div>
+                    
+                    <div style="text-align: right;">
+                        <div style="font-size:0.6em; color:#aaa;">${rightLabel}</div>
+                        <div class="${rightClass}">${p2Name}</div>
+                    </div>
+                </div>
+            `;
+
+            grid.appendChild(card);
+        });
+        })
+        .catch(error => {
+            console.error('Error fetching history:', error);
+        });
+
+</script>
+</body>
+</html>

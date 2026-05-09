@@ -1,0 +1,96 @@
+.main-background {
+    -fx-background-color: linear-gradient(to bottom right, #2c3e50, #4ca1af); 
+    /* Alternative "Dark Gaming" look: 
+    -fx-background-color: linear-gradient(to bottom right, #141E30, #243B55); */
+}
+
+/* 2. THE CARD - Floating White Box */
+.login-card {
+    -fx-background-color: white;
+    -fx-background-radius: 15;
+    -fx-border-radius: 15;
+    -fx-pref-width: 350px;
+}
+
+/* 3. TYPOGRAPHY */
+.title-text {
+    -fx-font-family: "Segoe UI", sans-serif;
+    -fx-font-size: 28px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #2c3e50;
+    -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.1), 2, 0, 0, 1);
+}
+
+.subtitle-text {
+    -fx-font-family: "Segoe UI", sans-serif;
+    -fx-font-size: 12px;
+    -fx-text-fill: #7f8c8d;
+}
+
+.input-label {
+    -fx-font-size: 10px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #95a5a6;
+}
+
+/* 4. INPUT FIELDS - Clean & Modern */
+.custom-textfield {
+    -fx-background-color: #ecf0f1;
+    -fx-background-radius: 5;
+    -fx-border-width: 0;
+    -fx-padding: 10;
+    -fx-font-size: 14px;
+    -fx-prompt-text-fill: #bdc3c7;
+}
+
+.custom-textfield:focused {
+    -fx-background-color: white;
+    -fx-border-color: #3498db;
+    -fx-border-width: 2;
+    -fx-border-radius: 5;
+    -fx-effect: dropshadow(three-pass-box, rgba(52, 152, 219, 0.3), 10, 0, 0, 0);
+}
+
+.custom-combobox {
+    -fx-background-color: #ecf0f1;
+    -fx-background-radius: 5;
+    -fx-padding: 2;
+    -fx-font-size: 14px;
+}
+.custom-combobox:hover {
+    -fx-background-color: #e0e6e8;
+}
+
+/* 5. ERROR MESSAGE - Bold Red */
+.error-message {
+    -fx-fill: #e74c3c;
+    -fx-font-size: 12px;
+    -fx-font-weight: bold;
+}
+
+/* 6. ACTION BUTTON - The "Call to Action" */
+.action-button {
+    -fx-background-color: #3498db; /* Blue */
+    -fx-text-fill: white;
+    -fx-font-size: 14px;
+    -fx-font-weight: bold;
+    -fx-padding: 12 20;
+    -fx-background-radius: 30; /* Pill shape */
+    -fx-cursor: hand;
+    -fx-transition: all 0.3s; /* Smooth animation */
+}
+
+/* BUTTON ANIMATION: Hover Effect */
+.action-button:hover {
+    -fx-background-color: #2980b9;
+    -fx-scale-x: 1.05;
+    -fx-scale-y: 1.05;
+    -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.2), 10, 0, 0, 5);
+}
+
+/* BUTTON ANIMATION: Click Effect */
+.action-button:pressed {
+    -fx-background-color: #1abc9c;
+    -fx-scale-x: 0.98;
+    -fx-scale-y: 0.98;
+}

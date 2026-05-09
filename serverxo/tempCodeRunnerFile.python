@@ -1,0 +1,48 @@
+import socket
+import paramiko
+import threading
+
+# 1. Define the Server Interface
+class SimpleServer(paramiko.ServerInterface):
+    def check_auth_password(self, username, password):
+        # In a real app, check these against a database
+        if (username == 'admin') and (password == 'password123'):
+            return paramiko.AUTH_SUCCESSFUL
+        return paramiko.AUTH_FAILED
+
+    def check_channel_request(self, kind, chanid):
+        if kind == 'session':
+            return paramiko.OPEN_SUCCEEDED
+        return paramiko.OPEN_FAILED_ADMINISTRATIVELY_PROHIBITED
+
+# 2. Setup Host Key (Generate one if you don't have it)
+# Command: ssh-keygen -t rsa -f server_key
+host_key = paramiko.RSAKey(filename='server_key',password="1234")
+
+# 3. Networking Setup
+server_socket = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
+server_socket.setsockopt(socket.SOL_SOCKET, socket.SO_REUSEADDR, 1)
+server_socket.bind(('0.0.0.0', 2222)) # Use a high port to avoid root requirements
+server_socket.listen(5)
+
+print("Listening for connection on port 2222...")
+
+while True:
+    client_conn, addr = server_socket.accept()
+    print(f"Connection from {addr}")
+
+    # 4. Wrap the socket in a Transport object
+    transport = paramiko.Transport(client_conn)
+    transport.add_server_key(host_key)
+    
+    server = SimpleServer()
+    transport.start_server(server=server)
+
+    # 5. Wait for a channel (the actual session)
+    channel = transport.accept(20)
+    if channel is None:
+        print("No channel opened.")
+        continue
+
+    channel.send("Welcome to your Python SSH Server!\n")
+    channel.close()

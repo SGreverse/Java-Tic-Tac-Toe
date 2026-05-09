@@ -1,0 +1,96 @@
+.main-background {
+    -fx-background-color: linear-gradient(to bottom right, #2c3e50, #4ca1af);
+}
+
+/* 2. MAIN CARD */
+.game-card {
+    -fx-background-color: rgba(255, 255, 255, 0.95); /* Slight transparency */
+    -fx-background-radius: 20;
+    -fx-pref-width: 500px;
+}
+
+/* 3. TYPOGRAPHY */
+.label-small {
+    -fx-font-size: 10px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #95a5a6;
+    -fx-letter-spacing: 1px;
+}
+
+.player-name {
+    -fx-font-family: "Segoe UI", sans-serif;
+    -fx-font-size: 32px;
+    -fx-font-weight: bold;
+    -fx-fill: #2c3e50;
+}
+
+/* 4. STATUS BAR */
+.status-container {
+    -fx-background-color: #ecf0f1;
+    -fx-background-radius: 50; /* Pill shape */
+    -fx-padding: 10 30;
+}
+
+.status-text {
+    -fx-font-family: "Segoe UI", sans-serif;
+    -fx-font-size: 18px;
+    -fx-fill: #e67e22; /* Orange for alerts */
+    -fx-font-weight: bold;
+}
+
+/* 5. GAME BOARD CONTAINER */
+.board-container {
+    -fx-padding: 20;
+    -fx-background-color: #34495e; /* Dark background behind tiles */
+    -fx-background-radius: 15;
+    -fx-effect: innerShadow(three-pass-box, rgba(0,0,0,0.5), 10, 0, 0, 5);
+}
+
+/* 6. THE GAME BUTTONS (TILES) */
+/* We target the buttons inside the XOGrid specifically */
+.game-grid .button {
+    -fx-background-color: #ecf0f1;
+    -fx-background-radius: 8;
+    -fx-text-fill: #2c3e50;
+    -fx-font-size: 36px; /* Big X and O */
+    -fx-font-weight: bold;
+    -fx-cursor: hand;
+    -fx-min-width: 80px;  /* Force square size */
+    -fx-min-height: 80px;
+}
+
+.game-grid .button:hover {
+    -fx-background-color: #ffffff;
+    -fx-effect: dropshadow(three-pass-box, rgba(255,255,255,0.5), 10, 0, 0, 0);
+}
+
+.game-grid .button:pressed {
+    -fx-background-color: #bdc3c7;
+}
+
+/* When a button is disabled (has X or O), make it look distinct */
+.game-grid .button:disabled {
+    -fx-opacity: 1.0; /* Keep it visible */
+    -fx-background-color: #dcdde1; 
+}
+.game-button {
+    -fx-background-color: rgba(0, 0, 0, 0.8); /* Dark semi-transparent */
+    -fx-text-fill: white;
+    -fx-font-family: "Verdana";
+    -fx-font-weight: bold;
+    -fx-font-size: 18px;
+    -fx-border-color: white;
+    -fx-border-width: 2px;
+    -fx-background-radius: 10;
+    -fx-border-radius: 10;
+    -fx-padding: 10 20 10 20;
+    -fx-cursor: hand;
+}
+
+/* The Hover Effect */
+.game-button:hover {
+    -fx-background-color: white;
+    -fx-text-fill: black;
+    -fx-border-color: black;
+    -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.8), 10, 0, 0, 0);
+}
